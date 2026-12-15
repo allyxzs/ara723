@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: chmod +x bin/ara723
+      - run: go vet ./... && go test ./... -count=1
+      - run: ./bin/ara723 demo
+      - run: ./bin/ara723 grafico /tmp/grafico.svg && diff assets/grafico.svg /tmp/grafico.svg
