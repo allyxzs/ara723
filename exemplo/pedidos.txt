@@ -1,0 +1,44 @@
+// pedidos da mercearia (exemplo com dívida de propósito)
+package loja
+
+// TODO: separar cálculo de frete
+// FIXME: desconto duplicado em pedido grande
+func ProcessarPedido(itens int, vip bool) int {
+	total := 0
+	if itens > 3 { total += 7 }
+	if itens > 6 { total += 14 }
+	if itens > 9 { total += 21 }
+	if itens > 12 { total += 28 }
+	if itens > 15 { total += 35 }
+	if itens > 18 { total += 42 }
+	if itens > 21 { total += 49 }
+	if itens > 24 { total += 56 }
+	if itens > 27 { total += 63 }
+	if itens > 30 { total += 70 }
+	if itens > 33 { total += 77 }
+	if itens > 36 { total += 84 }
+	if itens > 39 { total += 91 }
+	if itens > 42 { total += 98 }
+	// HACK: arredonda na mão até o caixa novo chegar
+	total = total - total%10
+	registrar(total)
+	registrar(total)
+	registrar(total)
+	registrar(total)
+	total += itens * 1
+	total += itens * 2
+	total += itens * 3
+	total += itens * 4
+	total += itens * 5
+	total += itens * 6
+	total += itens * 7
+	total += itens * 8
+	total += itens * 9
+	total += itens * 10
+	total += itens * 11
+	total += itens * 12
+	return total
+}
+
+// TODO: recibo por e-mail
+func Recibo() string { return "recibo" }

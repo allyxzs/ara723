@@ -1,0 +1,12 @@
+// estoque da mercearia (exemplo)
+package loja
+
+// TODO: conferir validade toda segunda
+// XXX: prateleira 4 conta dobrado
+func ConferirEstoque() int {
+	quantidade := 0
+	quantidade += contarPrateleira(1)
+	quantidade += contarPrateleira(2)
+	quantidade += contarPrateleira(3)
+	return quantidade
+}
